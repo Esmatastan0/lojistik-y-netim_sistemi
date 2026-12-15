@@ -1,0 +1,109 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="Lojistik_yönetim_sistemi.anaMenuPage"
+             BackgroundColor="#0F172A"
+             Title="Ana Menü">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="20" Spacing="15">
+
+            <!-- Üst Header (Logo ve Başlık) -->
+            <HorizontalStackLayout Spacing="12" VerticalOptions="Center">
+                <Label Text="🚛" FontSize="36" VerticalOptions="Center" />
+                <VerticalStackLayout VerticalOptions="Center">
+                    <Label Text="Lojistik Yönetim Sistemi" 
+                           FontSize="20" 
+                           FontAttributes="Bold" 
+                           TextColor="White" />
+                    <Label x:Name="lblKarsilama" 
+                           Text="Hoş Geldin" 
+                           FontSize="14" 
+                           TextColor="#94A3B8" />
+                </VerticalStackLayout>
+            </HorizontalStackLayout>
+
+            <!-- Seviye ve Puan Çubuğu Kartı -->
+            <Border BackgroundColor="#1E293B" Stroke="#334155" Padding="15" StrokeShape="RoundRectangle 10">
+                <VerticalStackLayout Spacing="8">
+                    <Grid ColumnDefinitions="*, Auto">
+                        <Label x:Name="lblSeviye" Text="Seviye 1: Çırak şoför" FontAttributes="Bold" TextColor="White" FontSize="14" Grid.Column="0" />
+                        <Label x:Name="lblPuan" Text="Puan: 0" FontAttributes="Bold" TextColor="White" FontSize="14" Grid.Column="1" />
+                    </Grid>
+                    <ProgressBar x:Name="pnlProgress" Progress="0.4" ProgressColor="#10B981" HeightRequest="8" />
+                </VerticalStackLayout>
+            </Border>
+
+            <!-- 2x2 Izgara Menü Kartları -->
+            <Grid ColumnDefinitions="*,*" RowDefinitions="120,120" ColumnSpacing="12" RowSpacing="12">
+
+                <!-- 1. Simülasyona Başla -->
+                <Border Grid.Row="0" Grid.Column="0" BackgroundColor="#10B981" StrokeThickness="0" StrokeShape="RoundRectangle 10">
+                    <Border.GestureRecognizers>
+                        <TapGestureRecognizer Tapped="OnSimulasyonTapped" />
+                    </Border.GestureRecognizers>
+                    <VerticalStackLayout Padding="12" VerticalOptions="Center" Spacing="4">
+                        <Label Text="🚛" FontSize="26" HorizontalOptions="Center" />
+                        <Label Text="Simülasyona başla" FontAttributes="Bold" TextColor="White" FontSize="15" HorizontalOptions="Center" />
+                        <Label Text="Yeni görev al" TextColor="#E2E8F0" FontSize="11" HorizontalOptions="Center" />
+                    </VerticalStackLayout>
+                </Border>
+
+                <!-- 2. Liderlik Tablosu -->
+                <Border Grid.Row="0" Grid.Column="1" BackgroundColor="#1E293B" Stroke="#334155" StrokeShape="RoundRectangle 10">
+                    <Border.GestureRecognizers>
+                        <TapGestureRecognizer Tapped="OnLiderlikTapped" />
+                    </Border.GestureRecognizers>
+                    <VerticalStackLayout Padding="12" VerticalOptions="Center" Spacing="4">
+                        <Label Text="🏆" FontSize="26" HorizontalOptions="Center" />
+                        <Label Text="Liderlik tablosu" FontAttributes="Bold" TextColor="White" FontSize="15" HorizontalOptions="Center" />
+                        <Label Text="Sıralamayı gör" TextColor="#94A3B8" FontSize="11" HorizontalOptions="Center" />
+                    </VerticalStackLayout>
+                </Border>
+
+                <!-- 3. Kullanıcı Yönetimi -->
+                <Border Grid.Row="1" Grid.Column="0" BackgroundColor="#1E293B" Stroke="#334155" StrokeShape="RoundRectangle 10">
+                    <Border.GestureRecognizers>
+                        <TapGestureRecognizer Tapped="OnKullaniciYonetimiTapped" />
+                    </Border.GestureRecognizers>
+                    <VerticalStackLayout Padding="12" VerticalOptions="Center" Spacing="4">
+                        <Label Text="⚙️" FontSize="26" HorizontalOptions="Center" />
+                        <Label Text="Kullanıcı yönetimi" FontAttributes="Bold" TextColor="White" FontSize="15" HorizontalOptions="Center" />
+                        <Label Text="Sadece admin" TextColor="#94A3B8" FontSize="11" HorizontalOptions="Center" />
+                    </VerticalStackLayout>
+                </Border>
+
+                <!-- 4. Nasıl Oynanır -->
+                <Border Grid.Row="1" Grid.Column="1" BackgroundColor="#1E293B" Stroke="#334155" StrokeShape="RoundRectangle 10">
+                    <Border.GestureRecognizers>
+                        <TapGestureRecognizer Tapped="OnNasilOynanirTapped" />
+                    </Border.GestureRecognizers>
+                    <VerticalStackLayout Padding="12" VerticalOptions="Center" Spacing="4">
+                        <Label Text="❓" FontSize="26" HorizontalOptions="Center" />
+                        <Label Text="Nasıl oynanır" FontAttributes="Bold" TextColor="White" FontSize="15" HorizontalOptions="Center" />
+                        <Label Text="Kurallar ve ipuçları" TextColor="#94A3B8" FontSize="11" HorizontalOptions="Center" />
+                    </VerticalStackLayout>
+                </Border>
+
+            </Grid>
+
+            <!-- Alt Durum ve Çıkış Butonu -->
+            <Grid ColumnDefinitions="*, Auto" Margin="0,15,0,0" VerticalOptions="Center">
+                <HorizontalStackLayout Grid.Column="0" Spacing="6" VerticalOptions="Center">
+                    <Label Text="●" TextColor="#10B981" FontSize="14" VerticalOptions="Center" />
+                    <Label Text="Sistem:Aktif" TextColor="White" FontAttributes="Bold" FontSize="13" VerticalOptions="Center" />
+                </HorizontalStackLayout>
+
+                <Button Grid.Column="1" 
+                        Text="Çıkış Yap" 
+                        BackgroundColor="#EF4444" 
+                        TextColor="White" 
+                        FontAttributes="Bold"
+                        HeightRequest="40"
+                        CornerRadius="6"
+                        Clicked="OnCikisYapClicked" />
+            </Grid>
+
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

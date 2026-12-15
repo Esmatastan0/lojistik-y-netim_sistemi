@@ -1,0 +1,111 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="Lojistik_yönetim_sistemi.adminPage"
+             BackgroundColor="#1E1E2E"
+             Title="Admin Paneli">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="20" Spacing="20">
+
+            <Label Text="Kullanıcı Yönetim Paneli"
+                   FontSize="22"
+                   FontAttributes="Bold"
+                   TextColor="White"
+                   HorizontalOptions="Center" />
+
+            <!-- Yeni Kullanıcı Ekleme Kartı -->
+            <Frame BackgroundColor="#2A2A3C"
+                   BorderColor="#313244"
+                   CornerRadius="12"
+                   Padding="15"
+                   HasShadow="True">
+
+                <VerticalStackLayout Spacing="10">
+                    <Label Text="Yeni Kullanıcı Ekle" FontSize="16" FontAttributes="Bold" TextColor="White" />
+
+                    <Entry x:Name="txtAd" Placeholder="Ad" TextColor="White" PlaceholderColor="#7F849C" BackgroundColor="#1E1E2E" />
+                    <Entry x:Name="txtSoyad" Placeholder="Soyad" TextColor="White" PlaceholderColor="#7F849C" BackgroundColor="#1E1E2E" />
+                    <Entry x:Name="txtSifre" Placeholder="Şifre" IsPassword="True" TextColor="White" PlaceholderColor="#7F849C" BackgroundColor="#1E1E2E" />
+
+                    <Picker x:Name="pckRol" Title="Rol Seçiniz" TitleColor="#7F849C" TextColor="White" BackgroundColor="#1E1E2E">
+                        <Picker.Items>
+                            <x:String>Admin</x:String>
+                            <x:String>Sürücü</x:String>
+                            <x:String>Depo</x:String>
+                        </Picker.Items>
+                    </Picker>
+
+                    <Button Text="Kullanıcı Ekle" 
+                            BackgroundColor="#00E676" 
+                            TextColor="Black" 
+                            FontAttributes="Bold"
+                            HeightRequest="45"
+                            CornerRadius="8"
+                            Clicked="OnKullaniciEkleClicked" />
+                </VerticalStackLayout>
+            </Frame>
+
+            <!-- Mevcut Kullanıcılar ve Puan Güncelleme Listesi -->
+            <Label Text="Mevcut Kullanıcılar" FontSize="18" FontAttributes="Bold" TextColor="White" Margin="0,5,0,0" />
+
+            <CollectionView x:Name="KullaniciListesi">
+                <CollectionView.ItemTemplate>
+                    <DataTemplate>
+                        <Frame BackgroundColor="#2A2A3C" BorderColor="#313244" CornerRadius="10" Margin="0,5" Padding="12" HasShadow="True">
+                            <Grid ColumnDefinitions="*, Auto, Auto" ColumnSpacing="10" RowDefinitions="Auto, Auto" RowSpacing="8">
+
+                                <!-- Kullanıcı Bilgileri -->
+                                <VerticalStackLayout Grid.Row="0" Grid.Column="0" VerticalOptions="Center">
+                                    <Label Text="{Binding Ad, StringFormat='{0}'}" FontAttributes="Bold" TextColor="White" FontSize="16" />
+                                    <Label Text="{Binding Rol, StringFormat='Rol: {0}'}" FontSize="12" TextColor="#A6ADC8" />
+                                    <Label Text="{Binding Puan, StringFormat='Puan: {0}'}" FontSize="13" TextColor="#00E676" FontAttributes="Bold" />
+                                </VerticalStackLayout>
+
+                                <!-- Puan Güncelleme Giriş Kutusu ve Butonu -->
+                                <HorizontalStackLayout Grid.Row="0" Grid.Column="1" Spacing="5" VerticalOptions="Center">
+                                    <Entry x:Name="txtYeniPuan" 
+                                           Placeholder="Puan" 
+                                           Keyboard="Numeric" 
+                                           WidthRequest="60" 
+                                           HeightRequest="38" 
+                                           TextColor="White" 
+                                           PlaceholderColor="#7F849C" 
+                                           BackgroundColor="#1E1E2E" />
+
+                                    <Button Text="Puan Güncelle" 
+                                            BackgroundColor="#2196F3" 
+                                            TextColor="White" 
+                                            FontAttributes="Bold" 
+                                            HeightRequest="38" 
+                                            CornerRadius="6" 
+                                            Clicked="OnPuanGuncelleClicked" />
+                                </HorizontalStackLayout>
+
+                                <!-- Sil Butonu -->
+                                <Button Grid.Row="0" Grid.Column="2" 
+                                        Text="Sil" 
+                                        BackgroundColor="#FF5252" 
+                                        TextColor="White" 
+                                        FontAttributes="Bold" 
+                                        HeightRequest="38" 
+                                        CornerRadius="6" 
+                                        Clicked="OnKullaniciSilClicked" />
+                            </Grid>
+                        </Frame>
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+            </CollectionView>
+
+            <Button Text="Çıkış Yap" 
+                    BackgroundColor="#455A64" 
+                    TextColor="White" 
+                    FontAttributes="Bold"
+                    HeightRequest="45"
+                    CornerRadius="8"
+                    Margin="0,10,0,0" 
+                    Clicked="OnCikisYapClicked" />
+
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>
