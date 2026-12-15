@@ -11,5 +11,8 @@ Tır şoförlerinin sürüş verimliliğini ve rota/operasyon takibini artırmak
 - **Devam eden:** (örneğin: simülasyon aşamaları, bildirim özellikleri)
 - **Planlanan:** (örneğin: yakıt/mola analizleri, performans iyileştirmeleri ve testler)
 
+- projenin şuana kadarki kısmı[Uploading Lojistik_Yonetim_Sistemi ekranları.pdf…]()
+
+
 
 
